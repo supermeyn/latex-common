@@ -10,6 +10,7 @@ Shared LaTeX macros and BibTeX files for Sean Meyn's papers, so every paper
 | `macros/` | `bookmacrosRL.tex` | The book and general `article`-class papers (arXiv versions). Loads extra fonts (bbold), colors and theorem styles. |
 | `macros/` | `bookmacrosRL_IEEE.tex` | IEEE journals and conferences (TAC, CDC, `ieeecolor` / `IEEEtran` classes), and the QCD papers. A leaner set without the book's fonts, colors and theorem styles. |
 | `macros/` | `bookmacrosRL_jmlr.tex` | JMLR-style papers. The IEEE set plus theorem environments and notation from the stochastic approximation / SGD papers. |
+| `classes/` | `ieeecolor.cls` | IEEE TAC class (`\documentclass[journal,twoside,web]{ieeecolor}`). The TAC template's `generic.sty` is not here yet. |
 | `bib/` | `strings.bib` | `@string` journal abbreviations. Load it first. |
 | `bib/` | `markov.bib`, `q.bib` | The main library. Load both, `markov` before `q`. |
 | `bib/` | `Sean2023.bib` | A publication list with Google Scholar style keys. It repeats about 30 keys from `markov.bib` / `q.bib`, so do not load it together with them. |
@@ -30,8 +31,8 @@ In the preamble, and at the end:
 
 There are three ways to make the files visible to LaTeX:
 
-1. **Copy (simplest, needed for arXiv and journals).** Copy the macro file and
-   the `.bib` files you need into the paper's folder. arXiv and publishers
+1. **Copy (simplest, needed for arXiv and journals).** Copy the macro file,
+   any class file, and the `.bib` files you need into the paper's folder. arXiv and publishers
    need every file inside the submission anyway (arXiv also wants the `.bbl`).
 2. **Once per computer (recommended on a Mac).** Clone this repository, then
    link its folders into your personal TeX tree. After this, every paper on
@@ -41,6 +42,7 @@ There are three ways to make the files visible to LaTeX:
    git clone https://github.com/supermeyn/latex-common.git ~/latex-common
    mkdir -p ~/Library/texmf/tex/latex ~/Library/texmf/bibtex/bib
    ln -s ~/latex-common/macros ~/Library/texmf/tex/latex/latex-common
+   ln -s ~/latex-common/classes ~/Library/texmf/tex/latex/latex-common-classes
    ln -s ~/latex-common/bib    ~/Library/texmf/bibtex/bib/latex-common
    ```
 
