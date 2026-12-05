@@ -3,6 +3,10 @@
 Shared LaTeX macros and BibTeX files for Sean Meyn's papers, so every paper
 (and every coauthor) uses the same copies.
 
+The rules for writing these papers (shared files, style, notation,
+cross-references with `cleveref`, figures, versions) are in
+[`GUIDELINES.md`](GUIDELINES.md). Claude follows them in every project.
+
 ## What is here
 
 | Folder | File | Use it for |
