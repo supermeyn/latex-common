@@ -4,8 +4,12 @@ Shared LaTeX macros and BibTeX files for Sean Meyn's papers, so every paper
 (and every coauthor) uses the same copies.
 
 The rules for writing these papers (shared files, style, notation,
-cross-references with `cleveref`, figures, versions) are in
+cross-references with `cleveref`, figures, versions, review copies with the
+markup macros `\bl`, `\rd`, `\notes`, and responses to reviewers) are in
 [`GUIDELINES.md`](GUIDELINES.md). Claude follows them in every project.
+
+This repository is public. Keep unpublished drafts, review copies, referee
+reports and responses to reviewers out of it.
 
 ## What is here
 
