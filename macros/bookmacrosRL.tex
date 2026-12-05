@@ -1,0 +1,2239 @@
+
+
+\hyphenation{pa-ram-e-ter-ize param-etr-ized}
+
+
+\def\rd#1{{\color{red}{#1}}}
+\def\bl#1{{\color{blue}{#1}}}
+
+\def\urls#1{{\footnotesize\url{#1}}}
+
+\def\sfb#1{\typeout{Save for book material}\notes{sfb:  #1}}
+
+ 
+
+\makeatletter
+\newcommand\gobblepars{%
+    \@ifnextchar\par%
+ {\expandafter\gobblepars\@gobble}%
+{}}
+\makeatother
+
+\def\whampar#1{\smallbreak\pagebreak[3]%
+\noindent\textbf{#1} \gobblepars  \ \
+\nopagebreak[4]%
+}
+
+\def\wham#1{\smallbreak\pagebreak[3]%
+	\noindent\textup{\textbf{#1}}\ \ \gobblepars}
+
+
+\def\witem{\wham{\small$\triangle$}}
+
+\def\whamit#1{\smallbreak\pagebreak[3]%
+\noindent\textit{#1}\ \ \gobblepars}
+
+\def\whamrm#1{\smallbreak\pagebreak[3]%
+\noindent\textrm{#1}\ \ \gobblepars}
+
+\def\whamb{\wham{$\bullet$}}
+
+
+%
+%  \newenvironment{NoteToSelf}[1]{\par {\color{MyDarkBlue}\textbf{\color{red} Note to self:} \ \gobblepars  \null {\small \ #1} }}{{\color{red}\qed}}
+
+
+
+% To avoid errors like $c$ for a constant in a model:
+\def\parA{\upkappa}
+
+%Laplace parameter
+\def\parL{\upsigma}
+
+
+%\newenvironment{NoteToSelf}{\par  \textbf{\color{red} Note to self:  }  
+%\small
+% \begin{Verbatim}[breaklines=true, breakanywhere=true]}
+% {\end{Verbatim} 
+% \normalsize{\color{red}\qed}}
+ 
+
+%%%%%%%%%%%%%%%%%%%%%%
+ 
+\def\mindex#1{\index[main]{#1}} 
+\def\sindex#1{\index[symbols]{#1}}
+
+
+%\typeout{REMOVE SINDEX AND MINDEX AT END}
+%\typeout{CHECK NOTES IN SPRINGER3}
+
+\def\breakMed{\\[.2cm]}
+\def\breakBig{\\[.35cm]}
+
+
+\def\oc{\star}   % for optimal control
+\def\ocp{*}   % for optimal parameter or function approximation
+
+
+%%%  Models
+
+\def\Dist{N}
+\def\bfDist{\bm{N}}
+
+ \def\zint{z^{\textit{\tiny I}}}
+ \def\zinti{z^{\textit{\tiny I}\, i}}
+%%% \def\zint{\upgamma}  %  ???
+ %%% \def\zint{\tily^I}  
+ %%%   bar stuff
+ 
+\DeclareFontFamily{U}{mathx}{\hyphenchar\font45}
+\DeclareFontShape{U}{mathx}{m}{n}{<-> mathx10}{}
+\DeclareSymbolFont{mathx}{U}{mathx}{m}{n}
+\DeclareMathAccent{\widebar}{0}{mathx}{"73}
+
+
+ 
+ \def\baru{\bar{u}}
+
+
+
+%%%   New bullet
+
+
+%\def\tbullet{{\hbox{\tiny$\bullet$}}}
+
+%\newcommand{\tbullet}{\hbox{\begin{picture}(-1,1)(-1,-3)\circle*{3}\end{picture}}}
+
+ \def\tbullet{\scalebox{0.5}{\textbullet}}
+ 
+ 
+ 
+%%%  Convex Q
+
+\def\dualfn{\varphi^*}   % note * and not \star
+
+\def\qsaDyn{\text{H}}
+
+\def\Grave{\blacktriangle}  % Latex thinks this is \grave !  
+
+
+
+%\def\myblacktriangleright{\rotatebox[origin=c]{-90}{\hbox{\text{\small$\Grave$}}}}
+\def\mbtr{\rotatebox[origin=c]{-90}{\hbox{\text{\small$\Grave$}}}}
+
+ 
+\def\notationitem{\smallskip\noindent$\mbtr$
+\ \ \gobblepars}
+
+\def\emphitem{\smallskip\noindent$\mbtr$
+\ \ \gobblepars}
+
+%\def\Kern{{\Bbbk}}
+
+
+\newcommand{\Kern}{{\mathchoice{\mathlarger{\Bbbk}}%
+{\Bbbk}%
+{\Bbbk}%
+{\Bbbk}}}
+
+%%%%%%%%%    Langevin  
+
+
+ 
+\def\temp{\upvarrho}
+ 
+\def\spn{\operatorname{span}}
+\def\hapfail{\widehat{p}_{\textsf{\tiny{fail}}}}
+\def\pfail{p_{\textsf{\tiny{fail}}}}
+\def\qfail{q_{\textsf{\tiny{fail}}}}
+
+\newcommand{\Gammafn}{\operatorname{Gamma}}
+
+
+\def\Obj{\Upgamma}
+\def\optObj{\Obj^{\star}}
+
+\def\One{\text{\bf 1}}
+
+ 
+
+
+
+ 
+\def\sflog{\textsf{\tiny log}}
+\newcommand{\logprec}{\preceq_{\sflog}}
+\newcommand{\logasyeq}{ \asymp_{\sflog}}
+\newcommand{\logsucc}{\succeq_{\sflog}}
+
+
+
+
+
+ %%%%%%%%  %%%%%%%%  %%%%%%%%  %%%%%%%% 
+
+				%   Struggling with indicator functions 
+%\def\ind{\hbox{\large \bf 1}}
+
+%\DeclareSymbolFont{bbold}{U}{bbold}{m}{n}
+%\DeclareSymbolFontAlphabet{\mathbbold}{bbold}
+
+%\def\ind{\mathbb{I}}  %\Bbbi}   %\mathbb{1}}   %\mathds{1}}  %\Bbbone}  %\mathbbm
+
+% Let's go all the way and define \mathbbold at every size
+\DeclareFontFamily{U}{bbold}{}
+\DeclareFontShape{U}{bbold}{m}{n}
+   {  <-5.5> bbold5 <5.5-6.5> bbold6 <6.5-7.5> bbold7
+      <7.5-8.5> bbold8 <8.5-9.5> bbold9 <9.5-11> bbold10
+      <11-15> bbold12 <15-> bbold17 }{}
+\DeclareSymbolFont{bbold}{U}{bbold}{m}{n}
+\DeclareSymbolFontAlphabet{\mathbbold}{bbold}
+
+\makeatletter
+\newcommand{\bigblock}[2][\LARGE]{%
+  \mkern4mu
+  \vcenter{\kern.3ex\hbox{#1$\m@th\mathstrut\mathbbold{#2}$}}%
+  \mkern1mu
+}
+\makeatother
+
+ 
+%  The command \bigblock has an optional argument, default value \Huge; you can use \bigblock[\Large]{0} 
+% or even \bigblock[\fontsize{54}{0}\selectfont]{0} if you want an extralarge symbol.
+
+
+\newcommand{\ind}{{\mathchoice{\bigblock[\large]{1}}%
+{\mathlarger{\mathbbold{1}}}%    %%   Seems to remain small! 
+{\mathbbold{1}}%
+{\mathbbold{1}}}}
+
+
+\renewcommand{\ind}{\mathbbold{1}}
+ 
+ 
+ 
+%%%%%%%%%%%%   
+\def\Lip{L}  % Lipschitz constant.   
+ 
+\def\Obj{\Upgamma}  %      No good: \Uplambda , \Upomega , L
+\def\barObj{\bar{\Obj}}
+\def\tilObj{\widetilde{\Obj}}
+\def\haObj{\widehat{\Obj}}
+ 
+\def\Evo{\mathcal{X}} 
+
+%%   Eigenvalues
+
+\def\eig{\uplambda}
+\def\bareig{\bar{\eig}}
+ 
+ \def\eigb{\upeta}
+
+
+ %%%%%%%%  %%%%%%%%  %%%%%%%%  %%%%%%%% 
+
+\def\tinyBEsymbol{\upvarepsilon}  %\bullet  \flat  \upbeta
+\def\zBE{z^\tinyBEsymbol}
+\def\barzBE{\bar{z}^\tinyBEsymbol}
+
+\def\ObjBE{\Obj^\tinyBEsymbol}
+\def\barObjBE{\bar{\clE}^\tinyBEsymbol}
+
+%\def\tinyBEsymbol{\upvarepsilon}  %\bullet  \flat
+%\def\zBE{z^\tinyBEsymbol}
+%\def\barzBE{\bar{z}^\tinyBEsymbol}
+% \def\barclEBE{\bar{\clE}^\tinyBEsymbol}
+
+%\def\clEBE{\clE^\tinyBEsymbol}
+
+
+\def\aBE{a^\tinyBEsymbol}
+
+
+
+
+\def\clEBEvar{\clE^{\tinyBEsymbol \text{\tiny\sf var}}}
+\def\barclEBEvar{\bar{\clE}^{\tinyBEsymbol \text{\tiny\sf var}}}
+
+
+\def\kappaBE{\kappa^\tinyBEsymbol}
+\def\fudgeBE{\varrho^\tinyBEsymbol}
+
+  \def\JIDP{J^{\text{\rm\tiny IDP}}}
+
+
+
+\def\regBCQ{\mathcal{R}}
+
+\def\phase{\varphi}
+
+
+\def\DPLP{DPLP}
+
+
+
+
+%%%  Actor Critic
+
+
+\def\logderfeex{\Uplambda} %\widetilde\Uppi     \widetilde\Uplambda
+
+ 
+\def\ACbias{G}
+
+
+
+\def\ThetaSpace{\textsf{R}}
+
+%%%  QSA notation  
+
+
+
+
+
+\def\preODEstate{\Uppsi} %\Upxi BAD %%    \Upupsilon   
+\def\bfpreODEstate{\bm{\preODEstate}}
+\def\barpreODEstate{\bar{\preODEstate}}
+\def\tilpreODEstate{\tilde{\preODEstate}}
+\def\hatpreODEstate{\widehat{\Upxi}}
+\def\bfhatpreODEstate{\hat{\bfpreODEstate}}
+
+
+\def\ODEstate{\Uptheta} %\xi
+\def\haODEstate{\widehat{\ODEstate}}
+
+\def\bfODEstate{\bm{\ODEstate}}
+\def\barODEstate{\widebar{\ODEstate}}
+\def\tilODEstate{\widetilde{\ODEstate}}
+\def\bfhaODEstate{\widehat{\bfODEstate}}
+
+\def\hatODEstate{\widehat{\ODEstate}}
+\def\bfhatODEstate{\widehat{\bfODEstate}}
+
+ 
+\def\ODEstatePR{\ODEstate^{\text{\tiny\sf PR}}}
+\def\ODEstatePRm{\ODEstate^{\text{\tiny\sf PR$-$}}}
+
+\def\odestate{\upvartheta}
+\def\barodestate{\bar{\odestate}}
+\def\bfodestate{\bm{\odestate}} 
+
+
+\def\scerror{Z}
+\def\bfscerror{\bm{Z}}
+\def\tilscerror{\widetilde{Z}}
+
+
+
+
+\def\tilUpupsilon{\widetilde{\Upupsilon}}
+\def\barUpupsilon{\widebar{\Upupsilon}}
+
+
+\def\tilXi{\widetilde{\Xi}}
+\def\XiI{\Xi^{\text{\rm\tiny I}}}
+\def\XiII{\Xi^{\text{\rm\tiny II}}}
+
+\def\prstate{\Upomega}
+
+\def\tilnabla{{\widetilde{\nabla}\!}}
+
+\def\SGDnabla{{\breve{\nabla}\!}}
+
+
+
+
+ 
+\def\barnabla{\bar{\nabla}}
+\def\hanabla{\widehat{\nabla}}
+
+
+\def\weight{w}   %\text{\rm w}}
+
+ 
+\newcommand{\qsaprobe}{{\scalebox{1.1}{$\upxi$}}}  %\upzeta \textphi
+\newcommand{\bfqsaprobe}{{\scalebox{1.1}{$\bm{\upxi}$}}}  
+
+\renewcommand{\qsaprobe}{{\mathchoice{\mathlarger{\upxi}}%
+{\upxi}%
+{\upxi}%
+{\upxi}}}
+
+\renewcommand{\bfqsaprobe}{{\mathchoice{\mathlarger{\bm{\upxi}}}%
+{\bm{\upxi}}%
+{\bm{\upxi}}%
+{\bm{\upxi}}}}
+
+\newcommand{\qsaprobeTwo}{\qsaprobe^{\tbullet}}  % 
+
+\def\SAtime{\uptau}
+\def\SAfn{s}
+
+\def\SAinvfn{\rotatebox[origin=c]{180}{\hbox{\text{$\uptau$}}}}  %might consider this as \SAfn^{-1}
+
+ 
+ 
+ 
+
+
+ 
+
+
+
+
+%%%  RL notation
+\def\tERM{{\text{\tiny ERM}}}
+
+
+\def\density{p}
+
+\def\RateFn{\bar{I}}
+
+\def\diffDPT{D}
+
+\def\Amap{a}
+
+
+
+\def\BellOp{\text{\rm T}}
+\def\haBellOp{\widehat{\BellOp}}    
+ 
+
+
+\def\BE{\mathcal{B}}
+\def\maxBE{\overline{\mathcal{B}}}
+
+\def\Tdiff{\mathcal{D}}
+\def\barTdiff{\bar{\mathcal{D}}}
+
+\def\TDobs{\upgamma}
+\def\TDregress{\Upsilon}
+
+\def\bfuplambda{\bm{\uplambda}}
+\def\bfgamma{\bm{\gamma}}
+
+
+\def\Nsam{N}
+
+
+
+ 
+
+\def\fee{\upphi}
+\def\feeMPC{\fee^{\text{\rm \tiny MPC}}}
+
+\def\feex{{\breve{\fee}}} % \def\feex{\tilde{\fee}}
+
+%\def\squiggle{\hbox{\lower10pt\hbox{\includegraphics[width=.01\hsize]{squiggle.pdf}}}}
+%\def\feex{\accentset{\squiggle}{\fee}}
+
+
+
+
+ 
+%%%    \underaccent is an alternative
+%\def\lowsquiggle{\hbox{\lower1pt\hbox{\tiny$\approx$}}}
+%
+%$\accentset{\lowsquiggle}{\fee}$
+%
+%$\underaccent{\bar}{T}$
+
+
+
+
+ \def\feeF{\fee^{\hbox{\tiny \rm F$\oc$}}}
+ \def\feeD{\fee^{\hbox{\tiny \rm D$\oc$}}}
+
+% In the Appendix
+\def\Fee{\Upphi}
+
+
+ 
+
+
+ 
+\def\Hor{\mathcal{N}} %H  %T
+ 
+
+\def\hor{\uptau}   %\iota}
+
+\def\HorCts{\mathcal{T}} %H  %T
+
+
+\def\fClass{\mathcal{H}}
+\def\fClassB{\mathcal{G}}
+
+ 
+\def\smoothH{\mathcal{H}}  % needed duplication
+
+\def\Filt{\mathcal{F}}
+
+\def\BeliefH{H}   % Relative value function for belief state  
+
+\def\Ncount{n}
+
+\def\eligFn{{\mathchoice{\mbox{\large $\upzeta$}}%
+{\mbox{\large $\upzeta$}}%
+{\mbox{\tiny   $\upzeta$}}%
+{\mbox{\tiny   $\upzeta$}}}}
+ 
+
+\def\elig{\zeta}
+\def\bfelig{\bfmath{\zeta}}
+
+
+\def\tilclH{\widetilde{\cal H}}
+
+
+\def\uH{\underline{H}}
+
+\def\uQ{\underline{Q}}
+\def\uhaQ{\underline{\widehat Q}}
+\def\uclQ{\underline{\cal Q}}
+
+\def\upsi{\underline{\psi}}
+
+\def\uQfee{\underline{Q}_{\raise 1.25pt\hbox{\tiny$\fee$}} }
+
+
+
+
+\def\utheta{\underline{\theta}}  
+   
+\def\disc{\gamma}
+
+ 
+\def\stepf{\beta}
+
+\def\dlstep{r}
+
+\def\parb{\upomega}
+\def\parc{\xi}   %desperation!   
+
+\def\normG{\upkappa}  %also used for \parA in part 1.    {\text{\rm n}}%  used for normalizing constants
+\def\beliefNorm{\upkappa}  %Appendix
+
+%%%%%%%%%%%%%%%%%%%
+ %%%%%% Special symbols
+ 
+ 
+\def\mm{\phantom{-}}
+  
+  \def\mm{\phantom{-}}
+  
+ 
+ 
+ 
+\def\tinyrm#1{{\mathchoice{\mbox{\rm #1}}%
+{\mbox{\rm #1}}%
+{\mbox{\tiny \rm #1}}%
+{\mbox{\tiny \rm #1}}}}
+
+\def\mrmS{\tinyrm{S}}
+
+\def\MW{{\mathchoice{\mbox{\rm MW}}%
+{\mbox{\rm MW}}%
+{\mbox{\tiny \rm MW}}%
+{\mbox{\tiny \rm MW}}}}
+
+
+ 
+ 
+ 
+ 
+\newcommand{\bbblot}{\raise1pt\hbox{\vrule height .4ex width .4ex depth .05ex}}
+%\def\cGam{c^{\hbox{\tiny $\Gamma$}}} 
+%\def\cGam{c^{\hbox{\tiny [\,]}}}
+\def\cGam{c^{\hbox{\bbblot}}}
+ 
+
+\def\haiota{\hat{\iota}}
+
+
+%\def\slPi{{\mit\Pi}}
+
+\def\contains{\supset}
+ 
+\def\LV{L_\infty^V} 
+\def\Lf{L_\infty^f}
+\def\LF{L_\infty^F}
+\def\LW{L_\infty^{W}} 
+
+ 
+  
+
+ 
+
+%%%%%%%%%%%%%%%%%%FOR DEFINITIONS
+
+
+\long\def\defbox#1{\framebox[.9\hsize][c]{\parbox{.85\hsize}{%
+\parindent=0pt
+\baselineskip=12pt plus .1pt      % STYLE 
+\parskip=6pt plus 1.5pt minus 1pt % CHANGES
+ #1}}}
+
+
+%% Much improved beginbox:
+
+\long\def\beginbox#1\endbox{\subsection*{}%
+\hbox{\hspace{.05\hsize}\defbox{\medskip#1\bigskip}}%
+\subsection*{}}
+
+\def\endbox{}
+
+%%%%%%%%%%%%%%%%%%% Notes
+ 
+ \def\archival#1{} %Notes I'd like to save
+ 
+
+
+\def\STOP{\typeout{RESUME EDITING HERE}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% MATH OPERATORS
+
+
+
+\def\llangle{\langle\!\langle}
+\def\rrangle{\rangle\!\rangle}
+
+\def\llbracket{[\![}
+\def\rrbracket{]\!]}
+
+
+
+
+%%\genfrac{}{}{}{1}{1}{2} The \genfrac command is valid only in math mode.  
+%It takes six arguments, say L, R, w, s, N, D. The translation is a fraction N over D,
+% with left and right delimiters L and R. The parameter w specifies  the width of the
+%  fraction rule. It can be omitted. The parameter s specifies the style, it is a number 
+%  between 0 and 3, interpreted as  \displaystyle, \textstyle, scriptstyle  \scriptscriptstyle. 
+%  It can be empty.  
+
+
+
+
+\def\choose#1#2{{\mathchoice{\genfrac{(}{)}{0pt}{0}{#1}{#2}}%
+{\genfrac{(}{)}{0pt}{1}{#1}{#2}}%
+{\genfrac{(}{)}{0pt}{3}{#1}{#2}}%
+{\genfrac{(}{)}{0pt}{3}{#1}{#2}}}}
+
+\def\atopss#1#2{\genfrac{}{}{0cm}{2}{#1}{#2}} 
+
+\def\atop#1#2{\genfrac{}{}{0pt}{}{#1}{#2}}
+ 
+\def\FRAC#1#2#3{\genfrac{}{}{}{#1}{#2}{#3}}
+
+ 
+
+\def\fraction#1#2{{\mathchoice{\FRAC{0}{#1}{#2}}%
+{\FRAC{1}{#1}{#2}}%
+{\FRAC{3}{#1}{#2}}%
+{\FRAC{3}{#1}{#2}}}}
+
+
+\def\ddt{{\mathchoice{\FRAC{1}{d}{dt}}%
+{\FRAC{1}{d}{dt}}%
+{\FRAC{3}{d}{dt}}%
+{\FRAC{3}{d}{dt}}}}
+
+
+
+\def\dds{{\mathchoice{\FRAC{1}{d}{ds}}%
+{\FRAC{1}{d}{ds}}%
+{\FRAC{3}{d}{ds}}%
+{\FRAC{3}{d}{ds}}}}
+
+
+
+\def\ddu{{\mathchoice{\FRAC{1}{d}{du}}%
+{\FRAC{1}{d}{du}}%
+{\FRAC{3}{d}{du}}%
+{\FRAC{3}{d}{du}}}}
+
+ 
+
+
+\def\ddz{{\mathchoice{\FRAC{1}{d}{dz}}%
+{\FRAC{1}{d}{dz}}%
+{\FRAC{3}{d}{dz}}%
+{\FRAC{3}{d}{dz}}}}
+
+ 
+ 
+
+
+\def\ddx{{\mathchoice{\FRAC{1}{d}{dx}}%
+{\FRAC{1}{d}{dx}}%
+{\FRAC{3}{d}{dx}}%
+{\FRAC{3}{d}{dx}}}}
+
+
+\def\ddy{{\mathchoice{\FRAC{1}{d}{dy}}%
+{\FRAC{1}{d}{dy}}%
+{\FRAC{3}{d}{dy}}%
+{\FRAC{3}{d}{dy}}}}
+
+
+\def\ddw{{\mathchoice{\FRAC{1}{d}{dw}}%
+{\FRAC{1}{d}{dw}}%
+{\FRAC{3}{d}{dw}}%
+{\FRAC{3}{d}{dw}}}}
+
+\def\ddtheta{{\mathchoice{\FRAC{1}{d}{d\theta}}%
+{\FRAC{1}{d}{d\theta}}%
+{\FRAC{3}{d}{d\theta}}%
+{\FRAC{3}{d}{d\theta}}}}
+
+\def\ddr{{\mathchoice{\FRAC{1}{d}{dr}}%
+{\FRAC{1}{d}{dr}}%
+{\FRAC{3}{d}{dr}}%
+{\FRAC{3}{d}{dr}}}}
+
+\def\ddtp{{\mathchoice{\FRAC{1}{d^{\hbox to 2pt{\rm\tiny +\hss}}}{dt}}%
+{\FRAC{1}{d^{\hbox to 2pt{\rm\tiny +\hss}}}{dt}}%
+{\FRAC{3}{d^{\hbox to 2pt{\rm\tiny +\hss}}}{dt}}%
+{\FRAC{3}{d^{\hbox to 2pt{\rm\tiny +\hss}}}{dt}}}}
+
+\def\ddyp{{\mathchoice{\FRAC{1}{d^{\hbox to 2pt{\rm\tiny +\hss}}}{dy}}%
+{\FRAC{1}{d^{\hbox to 2pt{\rm\tiny +\hss}}}{dy}}%
+{\FRAC{3}{d^{\hbox to 2pt{\rm\tiny +\hss}}}{dy}}%
+{\FRAC{3}{d^{\hbox to 2pt{\rm\tiny +\hss}}}{dy}}}}
+
+
+\def\half{{\mathchoice{\FRAC{1}{1}{2}}%
+{\FRAC{1}{1}{2}}%
+{\FRAC{3}{1}{2}}%
+{\FRAC{3}{1}{2}}}}
+ 
+ 
+  
+
+ 
+
+\def\Chi{{\mathchoice{\mbox{\Large $\chi$}}%
+{\mbox{\Large $\chi$}}%
+{\mbox{\normalsize   $\chi$}}%
+{\mbox{\small   $\chi$}}}}
+
+
+
+\def\gGamma{{\mathchoice{\mbox{\small $\Gamma$}}%
+{\mbox{\small $\Gamma$}}%
+{\mbox{\tiny   $\Gamma$}}%
+{\mbox{\tiny   $\Gamma$}}}}
+
+%  buildrel uses \over
+
+\def\wkarrow{\buildrel{\rm w}\over\longrightarrow}
+\def\vgarrow{\buildrel{\rm v}\over\longrightarrow}
+
+\def\tvlimit#1{\buildrel{\scriptscriptstyle #1}\over\Longrightarrow}
+\def\darrow{\buildrel{\rm d}\over\longrightarrow}
+
+%\def\darrow{\buildrel{\rm d}\over\longrightarrow}
+
+%\def\eqdist{\buildrel{\rm dist}\over =}
+\def\eqdist{\stackrel{\rm dist}{=}}
+
+
+
+\def\goes#1{\buildrel{#1}\over\longrightarrow}
+\def\wiggles#1{\buildrel{#1}\over\leadsto}
+
+
+\def\tr{{\rm tr\, }}
+
+\def\rank{{\rm rank\,}}
+\def\deg{\hbox{\rm deg\thinspace}}
+\def\sign{{\rm sign}}
+\def\supp{{\rm supp\,}}
+
+
+
+\newsavebox{\junk}
+\savebox{\junk}[1.6mm]{\hbox{$|\!|\!|$}}
+\def\lll{{\usebox{\junk}}} 
+
+
+\def\det{{\mathop{\rm det}}}
+\def\limsup{\mathop{\rm lim{\,}sup}}
+\def\liminf{\mathop{\rm lim{\,}inf}}
+\def\argmin{\mathop{\rm arg{\,}min}}
+\def\argmax{\mathop{\rm arg{\,}max}}
+  
+  
+\def\esssup{\mathop{\rm ess{\,}sup}}
+\def\essinf{\mathop{\rm ess{\,}inf}}
+
+\def\bfmin{\mathop{\hbox{\bf min\,}}}
+\def\bfmax{\mathop{\hbox{\bf max\, }}}
+\def\bfargmin{\mathop{\hbox{\bf arg{\,}min\, }}}
+\def\bfargmax{\mathop{\hbox{\bf arg{\,}max\, }}}
+
+\def\bfst{\hbox{\bf s.{\,}t.\ }}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Control
+
+
+
+\def\Dds{\text{\rm F}}
+\def\Ddo{\text{\rm G}}
+
+% Fluid model
+
+\def\barDds{\overline{\text{\rm F}}}
+\def\barDcs{\bar{\text{\rm f}}}
+
+% Just for IMP
+\def\Ddsm{\text{\rm F}_{\text{\rm m}}}
+\def\Ddom{\text{\rm G}_{\text{\rm m}}}
+
+\def\outm{y_{\text{\rm m}}}
+ 
+
+
+\def\Dcs{\text{\rm f}}
+\def\Dco{\text{\rm g}}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SPACES
+ 
+ 
+
+
+
+\def\state{{\sf X}}
+
+%%%   \def\belief{\text{\large$\beta$}}    <-- killed this Oct 28
+\def\bstate{\mathcal{X}}  %belief state
+\def\bfbstate{\mathbbold{\mathcal{X}}}
+
+
+
+\def\Istate{{\sf I}} %  I(k) exploration state
+
+\def\ustate{{\sf U}} 
+
+\def\ystate{{\sf Y}} 
+\def\zstate{{\sf Z}} 
+ 
+ 
+ 
+
+
+\def\haupmu{\widehat{\upmu}}
+
+\def\hauppi{\widehat{\uppi}}
+
+\def\piM{\uppi^{\hbox{\tiny \rm M}}}
+
+
+\def\occm{\upvarpi}
+\def\occmX{\occm_{\text{\tiny  \sf X}}}
+
+
+\def\prpi{\upmu}
+
+
+
+
+%%%
+
+
+\def\tilstate{{\sf \widetilde{X}}}
+
+\def\tinyMathX{{\hbox{\it\tiny X}}}
+
+\def\bx{{\mathcal{B}(\state)}}
+
+\def\ystate{{\sf Y}}
+\def\dystate{{\sf Y_\diamond}}
+
+\def\sS{{\sf S}}
+
+%\def\smallsfX{{\hbox{\scriptsize\sf X}}}
+%\def\sfX{{\hbox{\sf X}}}
+%\def\state{{\mathchoice\sfX\sfX\smallsfX\smallsfX}}
+
+
+%\def\smallsfY{{\hbox{\scriptsize\sf Y}}}
+%\def\sfY{{\hbox{\sf Y}}}
+%\def\ystate{{\mathchoice\sfY\sfY\smallsfY\smallsfY}}
+
+\def\by{\clB(\ystate)}
+
+\def\tinyplus{\vbox{\hrule width 3pt depth -1.5pt height 1.9pt
+      \vskip -1.5pt
+      \hbox{\hskip 1.3pt\vrule height 3pt depth 0pt width .4pt}}}
+
+ 
+\def\xz{{\sf X^{\rm z}}}
+\def\bxz{\mathcal{B}(\state^\hbox{\rm\tiny z})}
+\def\xzplus{{\sf X^{{\rm z}_{ \tinyplus}}}}
+\def\xbxm{({\sf X},\mathcal{B}({\bf X}),{\bf m})}
+\def\bx{{\mathcal{B}(\state)}}
+\def\bxzplus{\mathcal{B}(\state^{{\rm z}_{\tinyplus}} )} \def\bxplus{{\clB^+(\state)}}
+
+
+
+
+\def\yref{y^{\text{\tiny ref}}}
+
+ 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CHECKED CHARACTERS
+
+
+
+\def\cclF{{\check{\clF}}}
+\def\catom{{\check{\atom}}}
+\def\cExpect{\check{\Expect}}
+\def\cPhi{\check{\Phi}}
+\def\cbfPhi{\check{\bfPhi}}
+\def\cProb{\check{\Prob}}
+\def\cProbsub{\cProb\!}
+\def\cPhi{\check{\Phi}}
+
+
+\def\haPhi{\widehat{\Phi}}
+
+\def\cA{\check{A}}
+
+\def\cG{{\check{G}}}
+
+\def\cP{{\check{P}}}
+\def\cbxplus{\mathcal{B}^+(\cstate)}
+\def\cstate{{\check{\state}}}
+\def\bcx{\clB(\cstate)}
+
+\def\LPhi{\bfPhi^{\Lambda}} 
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BF PREFIXES
+
+
+\def\bfA{{\bf A}}
+\def\bfB{{\bf B}}
+\def\bfC{{\bf C}}
+\def\bfD{{\bf D}}
+\def\bfE{{\bf E}}
+\def\bfF{{\bf F}}
+\def\bfG{{\bf G}}
+\def\bfH{{\bf H}}
+\def\bfI{{\bf I}}
+\def\bfJ{{\bf J}}
+\def\bfK{{\bf K}}
+\def\bfL{{\bf L}}
+\def\bfM{{\bf M}}
+\def\bfN{{\bf N}}
+\def\bfO{{\bf O}}
+\def\bfP{{\bf P}}
+\def\bfQ{{\bf Q}}
+\def\bfR{{\bf R}}
+\def\bfS{{\bf S}}
+\def\bfT{{\bf T}}
+\def\bfU{{\bf U}}
+\def\bfV{{\bf V}}
+\def\bfW{{\bf W}}
+\def\bfX{{\bf X}}
+\def\bfY{{\bf Y}}
+\def\bfZ{{\bf Z}}
+
+\def\bfa{{\bf a}}
+\def\bfb{{\bf b}}
+\def\bfc{{\bf c}}
+\def\bfd{{\bf d}}
+\def\bfe{{\bf e}}
+\def\bff{{\bf f}}
+\def\bfg{{\bf g}}
+\def\bfh{{\bf h}}
+\def\bfi{{\bf i}}
+\def\bfj{{\bf j}}
+\def\bfk{{\bf k}}
+\def\bfl{{\bf l}}
+\def\bfm{{\bf m}}
+\def\bfn{{\bf n}}
+\def\bfo{{\bf o}}
+\def\bfp{{\bf p}}
+\def\bfq{{\bf q}}
+\def\bfr{{\bf r}}
+\def\bfs{{\bf s}}
+\def\bft{{\bf t}}
+\def\bfu{{\bf u}}
+\def\bfv{{\bf v}}
+\def\bfw{{\bf w}}
+\def\bfx{{\bf x}}
+\def\bfy{{\bf y}}
+\def\bfz{{\bf z}}
+
+
+
+
+%bfsymbols
+
+% Obsolete with \bm?
+\def\bfmath#1{{\mathchoice{\mbox{\boldmath$#1$}}%
+{\mbox{\boldmath$#1$}}%
+{\mbox{\boldmath$\scriptstyle#1$}}%
+{\mbox{\boldmath$\scriptscriptstyle#1$}}}}
+ 
+ 
+\def\bfclX{\bfmath{\mathcal{X}}}
+
+ 
+\def\bfPhi{\bfmath{\Phi}}
+\def\bfPsi{\bfmath{\Psi}}
+\def\bfGamma{\bfmath{\Gamma}}
+\def\bfDelta{\bfmath{\Delta}}
+
+\def\DeltaInf{\Delta^\infty}
+
+\def\bfXi{\bm{\Xi}}
+
+\def\bfTheta{\bfmath{\Theta}}
+
+\def\bfalpha{\bm{\alpha}}
+\def\bfbeta{\bm{\beta}}
+
+\def\bfiota{\bfmath{\iota}}
+
+\def\bflambda{\bfmath{\lambda}}
+ \def\bfphi{\bfmath{\phi}}
+
+
+
+\def\bfxi{\bfmath{\xi}}
+ \def\bfzeta{\bfmath{\zeta}}
+\def\bftheta{\bfmath{\theta}}
+\def\bftiltheta{\bfmath{\tiltheta}}
+\def\bfhatheta{\bfmath{\hatheta}}
+\def\bfvarphi{\bfmath{\varphi}}
+\def\bfpsi{\bfmath{\psi}}
+\def\bfeta{\bfmath{\eta}} 
+ 
+ 
+%boldmath
+
+%%%
+
+
+\def\bfma{\bfmath{a}}
+\def\bfmb{\bfmath{b}}
+\def\bfmd{\bfmath{d}}
+\def\bfme{\bfmath{e}}
+\def\bfmm{\bfmath{m}}
+\def\bfmq{\bfmath{q}}
+\def\bfmr{\bfmath{r}}
+
+\def\bfmmu{\bfmath{\mu}}   
+\def\bfnu{\bfmath{\nu}}   
+%\def\bfgamma{\bfmath{\gamma}}   
+
+
+\def\bfmu{\bfmath{u}} 
+\def\bfmv{\bfmath{v}} 
+\def\bfmx{\bfmath{x}}
+\def\bfmy{\bfmath{y}}
+\def\bfmw{\bfmath{w}}
+ 
+
+\def\bfmhaw{\bfmath{\haw}}  
+
+\def\bfmz{\bfmath{z}}  
+
+\def\bfmA{\bfmath{A}}
+\def\bfmB{\bfmath{B}}  
+
+\def\bfmC{\bfmath{C}} 
+\def\bfmD{\bfmath{D}} 
+\def\bfmE{\bfmath{E}}   
+\def\bfmF{\bfmath{F}}     
+\def\bfmG{\bfmath{G}}     
+\def\bfmH{\bfmath{H}}     
+\def\bfmI{\bfmath{I}}      
+\def\bfmhaI{\bfmath{\haI}}   
+\def\bfmhaL{\bfmath{\haL}}     
+\def\bfmL{\bfmath{L}}
+\def\bfmM{\bfmath{M}}
+\def\bfmN{\bfmath{N}}  
+\def\bfmQ{\bfmath{Q}}  
+\def\bfmR{\bfmath{R}}  
+\def\bfmbarR{\bfmath{\bar{R}}}  
+ 
+
+ 
+ 
+
+\def\bfmS{\bfmath{S}}  
+\def\bfmT{\bfmath{T}}  
+\def\bfmU{\bfmath{U}}  
+ 
+
+\def\bfmhaN{\bfmath{\widehat N}}
+\def\bfmhaQ{\bfmath{\widehat Q}}
+ 
+\def\bfmX{\bfmath{X}}
+\def\bfmtilX{\bfmath{\widetilde{X}}}
+
+\def\bfmtilQ{\bfmath{\widetilde{Q}}}
+
+\def\bfmtilq{\tilde{\bfmath{q}}}
+
+
+%\def\bfmtilX{\tilde \bfmX}
+
+
+\def\bfmY{\bfmath{Y}}   
+\def\bfmhaY{\bfmath{\widehat Y}}
+
+
+\def\bfmhhaY{\bfmath{\hhaY}} %\widehat{\widehat{Y}}}}
+\def\bfmhhaY{\hbox to 0pt{$\widehat{\bfmY}$\hss}\widehat{\phantom{\raise 1.25pt\hbox{$\bfmY$}}}}
+ 
+
+\def\bfmV{\bfmath{V}}  
+
+\def\bfmW{\bfmath{W}}  
+\def\bfmhaW{\bfmath{\haW}}  
+\def\bfmZ{\bfmath{Z}}  
+
+
+
+\def\bfmhaq{\bfmath{\widehat q}}
+\def\bfmhaw{\bfmath{\widehat w}}
+\def\bfmhay{\bfmath{\widehat y}}
+\def\bfmhaz{\bfmath{\widehat z}}
+\def\bfmhaQ{\bfmath{\widehat Q}}
+\def\bfmhaS{\bfmath{\widehat S}}
+\def\bfmhaU{\bfmath{\widehat U}}
+\def\bfmhaW{\bfmath{\widehat W}}
+
+
+
+
+
+
+\newlength{\dhatheight}
+
+
+% Breve prefixes!  
+
+
+\newcommand{\doublebreve}[1]{%
+    \settoheight{\dhatheight}{\ensuremath{\breve{#1}}}%
+    \addtolength{\dhatheight}{-0.3ex}%
+    \breve{\vphantom{\rule{1pt}{\dhatheight}}%
+    \smash{\breve{#1}}}}
+
+\def\bbf{\doublebreve{f}}
+
+
+\def\bbA{\doublebreve{A}}
+
+
+
+
+% Check prefixes
+
+
+\newcommand{\doublecheck}[1]{%
+    \settoheight{\dhatheight}{\ensuremath{\check{#1}}}%
+    \addtolength{\dhatheight}{-0.2ex}%
+    \check{\vphantom{\rule{1pt}{\dhatheight}}%
+    \smash{\check{#1}}}}
+
+\def\ccf{\doublecheck{f}}
+
+
+\def\ccA{\doublecheck{A}}
+
+% \ha prefixes
+
+%  Double hat 
+
+
+    \newcommand{\doublehat}[1]{%
+    \settoheight{\dhatheight}{\ensuremath{\hat{#1}}}%
+    \addtolength{\dhatheight}{-0.3ex}%
+    \hat{\vphantom{\rule{1pt}{\dhatheight}}%
+    \smash{\hat{#1}}}}
+    
+\def\hahaf{\doublehat{f}}
+
+
+
+%  Hat
+
+\def\haPsi{{\widehat{\Psi}}}
+\def\haGamma{{\widehat{\Gamma}}}
+\def\haSigma{{\widehat{\Sigma}}}
+\def\habfPhi{{\widehat{\bfPhi}}}
+
+\def\haPi{{\widehat \Pi}}
+
+
+\def\haP{{\widehat P}}
+\def\haR{{\widehat R}}
+\def\haZ{{\widehat Z}}
+
+
+
+
+
+
+\def\haf{{\hat f}}
+\def\hag{{\hat g}}
+\def\hah{{\hat h}}
+\def\ham{{\hat m}}
+\def\har{{\hat r}}
+\def\hay{{\widehat y}}
+\def\hav{\hat v}
+\def\hatheta{{\hat\theta}}
+\def\hapsi{{\hat\psi}}
+\def\hanu{{\hat\nu}}
+\def\hamu{{\hat\mu}}
+\def\halpha{{\hat\alpha}}
+\def\habeta{{\hat\beta}}
+\def\hagamma{{\hat\gamma}}
+
+\def\haphi{\hat{\phi}}
+
+
+
+
+
+\def\haA{\widehat A}
+\def\haK{\widehat K}
+
+
+\def\haT{\widehat T}
+\def\haX{\widehat X}
+
+% \rm prefixes
+
+
+
+\def\rmA{{\rm A}}
+\def\rmB{{\rm B}}
+\def\rmC{{\rm C}}
+\def\rmD{{\rm C}}
+\def\rmE{{\rm E}}
+\def\rmH{{\rm H}}
+\def\rmI{{\rm I}}
+\def\rmM{{\rm M}}
+\def\rmP{{\rm P}}
+\def\rmQ{{\rm Q}}
+\def\rmT{{\rm T}}
+
+\def\rmd{{\rm d}}
+\def\rmg{{\rm g}}
+\def\rmk{{\rm k}}
+\def\rms{{\rm s}}
+\def\rmu{{\rm u}}
+\def\rmx{{\rm x}}
+
+\def\rmP{{\rm P}}
+\def\rmE{{\rm E}}
+
+
+ 
+
+% Wide tilde
+
+
+\def\tilPsi{{\widetilde{\Psi}}} 
+\def\tilDelta{{\widetilde \Delta}}
+\def\tilGamma{{\widetilde \Gamma}}
+\def\tilPhi{{\widetilde \Phi}}
+\def\tilSigma{{\widetilde \Sigma}}
+
+
+\def\tilL{{\widetilde L}}
+
+
+\def\tilA{\tilde{A}}
+
+\def\tilH{{\widetilde H}}
+\def\tilJ{{\widetilde J}}
+\def\tilM{{\widetilde M}}
+\def\tilN{{\widetilde N}}
+\def\tilP{{\widetilde P}}
+\def\tilQ{{\widetilde Q}}
+\def\tilR{\widetilde R}
+
+\def\tilbfmQ{\bfmath{\widetilde Q}}
+
+
+\def\tilT{\widetilde T}
+\def\tilU{\widetilde U} 
+\def\tilV{\widetilde V} 
+\def\tilW{\widetilde W}
+\def\tilX{\widetilde X}
+\def\tilY{\widetilde Y}
+
+
+\def\tilbfX{{\bf\widetilde X}}
+
+
+\def\tilbfmM{\bfmath{\widetilde M}}  
+\def\tilbfmN{\bfmath{\widetilde N}}  
+\def\tilbfmQ{\bfmath{\widetilde Q}} 
+ 
+% Tilde
+
+
+\def\tilb{{\tilde b}}
+\def\tilh{{\tilde h}}
+
+\def\tilphi{{\tilde \phi}}
+
+
+\def\tilmu{{\tilde \mu}}
+\def\tilnu{{\tilde \nu}}
+\def\tilsigma{\tilde \sigma}
+\def\tiltau{\tilde \tau}
+
+\def\tiltheta{{\tilde \theta}}
+
+
+\def\thetaPre{\theta^{\tbullet}}
+\def\tilthetaPre{\tiltheta^{\tbullet}} 
+
+\def\SigmaTheta{\Sigma_\uptheta}
+
+
+\def\SigmaPR{\Sigma^{\text{\tiny\sf PR}}}
+
+\def\thetaPR{\theta^{\text{\tiny\sf PR}}}
+
+\def\tilthetaPR{\tilde\theta^{\text{\tiny\sf PR}}}
+
+\def\thetaZap{\theta^{\text{\tiny\sf Zap}}}
+
+\def\tilthetaZap{\tilde\theta^{\text{\tiny\sf Zap}}}
+
+
+\def\tilpsi{{\widetilde \psi}}
+
+\def\tilc{\tilde c}
+\def\tile{\tilde e}
+\def\tilf{\tilde f}
+\def\tilg{\tilde g}
+\def\tilr{\tilde r}
+\def\tilv{\tilde v}
+\def\tilu{\tilde u}
+\def\tilx{\tilde x}
+\def\tily{\tilde y}
+
+
+\def\tilbfm{{\bf \tilde  m}}
+
+
+\def\lgmath#1{{\mathchoice{\mbox{\large #1}}%
+{\mbox{\large #1}}%
+{\mbox{\tiny #1}}%
+{\mbox{\tiny #1}}}}
+
+
+\def\One{{\mathchoice{\lgmath{\sf 1}}%
+{\mbox{\sf 1}}%
+{\mbox{\tiny \sf 1}}%
+{\mbox{\tiny \sf 1}}}}
+
+\def\Zero{{\mathchoice{\lgmath{\sf 0}}%
+{\mbox{\sf 0}}%
+{\mbox{\tiny \sf 0}}%
+{\mbox{\tiny \sf 0}}}}
+
+
+
+
+%Caligraphy
+
+%%%  careful, used for too many things:  \def\clA{\mathcal{A}}
+\def\clB{\mathcal{B}}
+\def\clC{\mathcal{C}}
+%%%  careful, used for too many things:  \def\clD{\mathcal{D}}
+\def\clE{\mathcal{E}}
+\def\clF{\mathcal{F}}   %??  No \Filt
+\def\clG{\mathcal{G}}
+\def\clH{\mathcal{H}}    % Danger -- also used for  history
+\def\clJ{\mathcal{J}}
+\def\clI{\mathcal{I}}
+\def\clK{\mathcal{K}}
+\def\clL{\mathcal{L}}
+\def\clM{\mathcal{M}}
+\def\clN{\mathcal{N}}
+\def\clO{\mathcal{O}}
+\def\clP{\mathcal{P}}
+\def\clQ{\mathcal{Q}}
+\def\clR{\mathcal{R}}
+\def\clS{\mathcal{S}}
+\def\clT{\mathcal{T}}
+\def\clU{\mathcal{U}}
+\def\clV{\mathcal{V}}
+\def\clW{\mathcal{W}}
+\def\clX{\mathcal{X}}
+\def\clY{\mathcal{Y}}
+\def\clZ{\mathcal{Z}}
+
+  
+ 
+\def\clL{\mathcal{L}}
+\def\clI{\mathcal{I}}
+\def\clC{\mathcal{C}}
+
+\def\tilclE{\tilde{\clE}}
+\def\tilbfmclE{\bfmath{\tilde{\clE}}}
+
+\def\tilq{\tilde{q}}
+\def\tilbfmq{\bfmath{\tilde{q}}}
+
+\def\bfmclQ{\bfmath{\clQ}}   
+
+\def\bfmclE{\bfmath{\clE}}  
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% MISCELLANEOUS
+
+\def\bcbm{b_{\hbox{{\rm\tiny CBM}}}}
+ 
+\def\Gexp{\clG^+(\gamma)}
+\def\Gexps{\clG^+(s)}
+
+ \def\head#1{\paragraph{\textit{#1}}}
+
+
+%\def\sfhead#1{\subsection*{\sf#1}}
+ 
+
+\def\implies{\Rightarrow}
+  
+
+ 
+%\def\eqdef{\mathbin{:=}}
+\newcommand{\eqdef}{\ensuremath{\stackrel{\hbox{\sf\tiny def}}{=}}}
+
+%\newcommand[1]{\eqwhy}{\ensuremath{\stackrel{\hbox{\sf\tiny #1}}{=}}}
+
+
+\def\lebmeas{\mu^{\hbox{\rm \tiny Leb}}}
+\def\Prbty{\mathcal{ M}}
+
+\def\Prob{{\sf P}}
+\def\Probsub{{\sf P\! }}
+\def\Expect{{\sf E}}
+
+\def\funK{G}  % Fundamental kernel
+
+\def\Var{\hbox{\sf Var}}
+\def\Cov{\hbox{\sf Cov}}
+ \def\CV{\hbox{\sf CV}}
+
+%%  Obsolete with mathlarger package
+%\def\lgmath#1{{\mathchoice{\mbox{\large #1}}%
+%{\mbox{\large #1}}%
+%{\mbox{\tiny #1}}%
+%{\mbox{\tiny #1}}}}
+
+\def\lgmath#1{\mathlarger{#1}}
+
+\def\One{{\mathchoice{\lgmath{\sf 1}}%
+{\mbox{\sf 1}}%
+{\mbox{\tiny \sf 1}}%
+{\mbox{\tiny \sf 1}}}}
+
+\def\Zero{{\mathchoice{\lgmath{\sf 0}}%
+{\mbox{\sf 0}}%
+{\mbox{\tiny \sf 0}}%
+{\mbox{\tiny \sf 0}}}}
+
+
+
+\def\taboo#1{{{}_{#1}P}}
+
+\def\tinybull{\hbox{\tiny$\ddag$}}
+
+\def\bullP{{{}_{\tinybull}P}}
+
+\def\bullX{X_{\tinybull}}
+\def\bfmbullX{\bfmX_{\tinybull}}
+\def\bullstate{\state_{\tinybull}}
+\def\bullx{x^{\tinybull}}
+\def\bullh{h_{\tinybull}}
+\def\bullc{c_{\tinybull}}
+\def\bulltau{\tau_{\tinybull}}
+
+
+%\def\bullX{{{}_{\tinybull}X}}
+%\def\bfmbullX{{{}_{\tinybull}\bfmX}}
+%\def\bullstate{{{}_{\tinybull}\state}}
+ 
+
+
+\def\io{{\rm i.o.}}
+    
+
+\def\as{{\rm a.s.}}
+\def\Vec{{\rm vec\, }}
+
+ \def\Tol{\text{\rm Tol}}
+
+
+
+
+   
+ \def\epsy{\varepsilon}
+
+\def\varble{\,\cdot\,}
+
+
+
+
+\def\formtmp#1#2{{\vskip12pt\noindent\fboxsep=0pt\colorbox{#1}{\vbox{\vskip3pt\hbox to \textwidth{\hskip3pt\vbox{\raggedright\noindent\textbf{#2\vphantom{Qy}}}\hfill}\vspace*{3pt}}}\par\vskip2pt%
+\noindent\kern0pt}}
+
+
+
+
+%\let\originalparagraph\subparagraph
+%\makeatletter
+%\renewcommand\subparagraph{%%
+%  \@startsection{subparagraph}%%                        name                
+%                {4}%%                                level               
+%                {\z@}%%                              indentation         
+%                {1ex \@plus1ex \@minus.2ex}%%        beforeskip
+%                {-1em}%%                             afterskip
+%                {\normalfont\normalsize\bfseries}}%% style
+%\makeatother
+ 
+% \let\originalsubparagraph\subparagraph
+\titleformat\subparagraph[runin]
+                 {\normalfont\normalsize\bfseries}
+                 {mypar}
+                 {0pt}
+                 {}{}
+\titlespacing\subparagraph{0pt}%%             left margin spacing
+                {.1ex minus 0.2ex}%% spacing above the \subparagraph
+                {.75em}%%             horizontal offset from title (horizontal because the `runin` shape was used.)
+                
+                
+%\def\prob#1{\subparagraph{(#1)}}   <---  No good!   This messes up numbering in itemize
+\def\prob#1{\par\noindent\textbf{(#1)} \ }
+
+ 
+ 
+ 
+ %%   Borrowed from Springer    --------------------------------------
+ \definecolor{pcodecolor}{gray}{0.87}
+ \definecolor{shadecolor}{gray}{.95}%  %.85 
+
+
+%  Warning:  \endlinechar fixes line skip at start, but may create other issues.  The value 13 is default.
+\newenvironment{programcode}[1]{%
+\pagebreak[3]%
+\ignorespaces\def\stmtopen##1{##1}%
+\formtmp{pcodecolor}{#1}%
+%\ignorespacesafterend%
+%          \endlinechar=-1\relax%         <---- why? (August 2020)
+%\catcode\endlinechar=9\relax%
+\nopagebreak[4]%
+}{\nopagebreak[4]%
+\noindent\textcolor{pcodecolor}{\rule{\columnwidth}{1pt}}\vskip1pt\par\addvspace{\baselineskip}%
+\pagebreak[3]%
+%\endlinechar=13  			<---- why? (August 2020)
+}
+
+
+%\z@ set to zero
+\def\zat{0pt}
+\newdimen\svparindent
+\setlength{\svparindent}{12pt}
+
+\newenvironment{newshaded}{%
+  \def\FrameCommand{\fboxsep=0pt \colorbox{shadecolor}}%
+  \MakeFramed
+{\FrameRestore}}%
+{\endMakeFramed}
+\AtBeginDocument{\renewenvironment{svgraybox}%
+{\fboxsep=12pt\relax
+ \begin{newshaded}\vspace*{7pt}%
+ \list{}{\leftmargin=12pt\rightmargin=12pt\topsep=\zat\relax}%
+ \expandafter\item\parindent=\svparindent
+ \hskip-\listparindent}%
+{\gobblepars\vspace*{7pt}\endlist\end{newshaded}}}%
+
+
+%\newenvironment{svgraybox}[1][\unskip]{% 
+%\fboxsep=2pt\relax
+% \begin{newshaded}%
+% \list{}{\leftmargin=12pt\rightmargin=2\leftmargin\leftmargin=\zat\topsep=\zat\relax}%
+% \expandafter\item\parindent=\svparindent
+% \hskip-\listparindent%
+%\textbf{\textit{#1}}%
+%}%
+%{\endlist\end{newshaded}}%
+
+
+\newenvironment{svgraybox}{% 
+\smallbreak
+\pagebreak[3]%
+\fboxsep=2pt\relax
+ \begin{newshaded}%
+ \list{}{\leftmargin=12pt\rightmargin=2\leftmargin\leftmargin=\zat\topsep=\zat\relax}%
+ \expandafter\item\parindent=\svparindent
+ \hskip-\listparindent% 
+}%
+{\endlist\end{newshaded}\pagebreak[3]%
+}%
+
+ 
+
+%%%%%%%%%%THEOREMS and EQUATIONS
+
+\newtheoremstyle{thm}{12pt}{15pt}%
+     {\itshape}%         Body font
+     {}%         Indent amount (empty = no indent, \parindent = para indent)
+     {\bfseries}% Thm head font
+     {}%        Punctuation after thm head
+     {0pt}%{8pt}%     Space after thm head (\newline = linebreak)
+     {\thmname{#1}\thmnumber{ #2.}\thmnote{ \textbf{(#3)}}\quad}% Thm head spec
+
+ 
+ 
+
+
+% The theoremstyle command
+
+%The amsthm package supports the notion of a current theorem style, which determines what will be produced by a given newtheorem command. The three theorem styles provided---|plain|,      |definition|, and |remark|---receive different typographical treatment that gives them visual emphasis corresponding to their relative importance. The details of this typographical treatment may vary depending on the document class, but typically the |plain| style produces italic body text, while the other two styles produce roman body text.
+
+%To create new theorem-like environments in the different styles, divide your newtheorem commands into groups and preface each group with the appropriate theoremstyle. If no theoremstyle command is given, the style used will be plain. Some examples:
+
+%\theoremstyle{plain}% default
+%\newtheorem{thm}{Theorem}[section]
+%\newtheorem{lem}[thm]{Lemma}
+%\newtheorem{prop}[thm]{Proposition}
+%\newtheorem*{cor}{Corollary}
+%\newtheorem*{KL}{Klein's Lemma}
+
+%\theoremstyle{definition}
+ %\newtheorem{conj}{Conjecture}[section]
+%\newtheorem{exmp}{Example}[section]
+
+%\theoremstyle{remark}
+%\newtheorem*{rem}{Remark}
+%\newtheorem*{note}{Note}
+%\newtheorem{case}{Case}
+
+ 
+ %Needs its own style
+ 
+%\def\Exercise#1{Exercise~\ref{#1}} 
+%\def\Example#1{Example~\ref{#1}} 
+%\def\Table#1{Table~\ref{#1}} 
+ 
+
+%\def\Lemma#1{Lemma~\ref{t:#1}}
+%\def\Proposition#1{Proposition~\ref{t:#1}}
+%\def\Theorem#1{Theorem~\ref{t:#1}}
+%\def\Corollary#1{Corollary~\ref{t:#1}} 
+%\def\Section#1{Section~\ref{#1}} 
+%\def\Figure#1{Figure~\ref{f:#1}}
+%\def\Chapter#1{Chapter~\ref{c:#1}} 
+%\def\Appendix#1{Appendix~\ref{c:#1}}
+%\def\Definition#1{Definition~\ref{d:#1}}
+
+ 
+
+
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%  underbar prefixes  
+
+ 
+\newcommand\qunderline[1]{\ThisStyle{%
+  \ensurestackMath{\stackengine{-0.1pt}{\SavedStyle#1}
+  {\SavedStyle\underline{\hphantom{#1}}}{U}{c}{F}{F}{S}}}%
+}
+ 
+\def\uT{\qunderline{T}}
+
+%{\hbox{\qunderline{$T$}}}
+
+\def\uI{\qunderline{$I$}}
+\def\uN{\qunderline{$N$}}
+
+\def\unc{{\hbox{\qunderline{$c$}}}}
+
+ 
+\def\undern{{\underline{n}}}
+\def\ubarho{{\underline{\rho}}}
+
+
+\def\uc{\underline{c}}
+
+\def\uh{\underline{h}}
+\def\uq{\underline{q}}
+
+ 
+
+\def\uH{\qunderline{H}}
+\def\uclH{\underline{\cal H}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%   
+  
+ 
+\def\bara{{\overline {a}}}
+\def\barb{{\overline {b}}}
+\def\barc{{\overline {c}}}
+
+\def\barr{{\overline {r}}}
+
+
+   \def\ubarc{\underline{c}}
+   
+   
+   \def\ubarw{\underline{w}}
+   \def\ubary{\underline{y}}
+   
+    
+\def\bare{\bar{e}}
+\def\barclE{\bar{\clE}}
+\def\barcx{{\barc}_{\hbox{\it\tiny X}}}
+
+\def\barcy{{\barc}_{\hbox{\it\tiny Y}}}
+
+\def\bard{{\overline {d}}}
+
+\def\barf{\bar{f}}
+\def\barg{\bar{g}}
+\def\barh{\bar{h}}
+
+\def\bark{{\overline {k}}}
+\def\barI{{\overline {l}}}
+\def\barm{{\overline {m}}}
+\def\barn{{\overline {n}}}
+
+\def\barp{{\overline {p}}}
+\def\barq{{\overline {q}}}
+\def\barr{{\overline {r}}}
+\def\bars{{\overline {s}}}
+\def\barv{{\overline {v}}}
+\def\barw{{\overline {w}}}
+\def\barx{{\overline {x}}}
+\def\bary{{\overline {y}}}
+ \def\barz{\bar{z}}
+
+ 
+\def\barA{{\bar{A}}}
+\def\barB{{\bar{B}}}
+\def\barC{{\bar{C}}}
+\def\barD{{\bar{D}}}
+\def\barE{{\bar{E}}}
+\def\barH{{\bar{H}}}
+\def\barJ{{\bar{J}}}
+\def\barL{{\bar{L}}}
+\def\barP{{\bar{P}}}
+\def\barQ{{\bar{Q}}}
+\def\barR{{\bar{R}}}
+\def\barS{{\bar{S}}}
+\def\barT{{\bar{T}}}
+\def\barU{{\bar{U}}}
+\def\barX{{\bar{X}}}
+\def\barY{{\bar{Y}}}
+\def\barZ{{\bar{Z}}}
+ 
+ 
+
+\def \barzeta{{\overline{\zeta}}}
+
+\def\baratom{{\overline{\atom}}}
+
+\def\bareta{{\overline{\eta}}}
+\def\barho{{\overline{\rho}}}
+\def\barmu{{\overline{\mu}}}
+\def\barnu{{\overline{\nu}}}
+
+\def\bartheta{{\overline{\theta}}}
+
+\def\barTheta{{\overline{\Theta}}}
+
+\def\barpsi{{\bar{\psi}}}
+%\def\habarpsi{\widehat{\barpsi}}
+
+\def\psisub#1{\psi_{(#1)}}
+%\def\hapsisub#1{\widehat{\psi}_{(#1)}}
+\def\upsisub#1{\underline{\psi}_{(#1)}}
+\def\tilpsisub#1{{\widetilde \psi}_{(#1)}}
+
+
+\def\csub#1{c_{#1}}
+\def\tilcsub#1{{\tilde c}_{#1}}
+
+
+
+
+\def\baralpha{{\bar{\alpha}}}
+\def\barbeta{{\bar{\beta}}}
+
+\def\barepsy{{\bar{\epsy}}}
+\def\barvarpi{{\bar{\varpi}}}
+
+\def\barbP{\overline{\bfPhi}}
+\def\barPhi{\overline{\Phi}}
+\def\barF{\overline{\clF}}
+
+\def\barsigma{\bar{\sigma}}
+
+\def\barSigma{\overline{\Sigma}}
+\def\barDelta{\overline{\Delta}}
+\def\barGamma{\overline{\Gamma}}
+\def\barLambda{\overline{\Lambda}}
+
+
+\def\bartau{\overline{\tau}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% ASSUMPTIONS
+
+        
+
+\newenvironment{assumptions}[1]{% 
+\setcounter{keep_counter}{\value{#1}}
+\def\aref{#1}
+\begin{list}{\sf\, (#1\arabic{#1})\mindex{Assumption (#1\arabic{#1})}\, }{\usecounter{#1}%
+\setlength{\rightmargin}{\leftmargin}}
+\setcounter{#1}{\value{keep_counter}}}%
+{\end{list}}
+
+
+
+\def\ass(#1:#2){(#1\ref{#1:#2})}
+ 
+
+\def\ritem#1{
+\item[{\sf \ass(\current_model:#1)}]
+}
+
+\newenvironment{recall-ass}[1]{% 
+\begin{description}
+\def\current_model{#1}}{
+\end{description}
+} 
+
+ 
+
+
+\def\MT{\cite{meytwe92d}}
+  
+ 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% qed
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+\def\sq{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\sq\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\sq
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+%\renewenvironment{proof}{\vspace{1ex}\noindent{\bf Proof}\hspace{0.5em}}%
+%{\hfill\qed\vspace{1ex}}
+ 
+\newcommand{\blot}{\vrule height 1.1ex width .9ex depth -.1ex }
+\def\qedb{\ifmmode\blot\else{\vspace{-.2cm}\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\blot
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+
+\def\PF{\wham{Proof:}}
+
+
+
+%\def\clThm{\gobblepars{\hfill\footnotesize$\square$}}
+
+\newcommand{\clThm}{%
+  % If a preceding \par has already put us into vertical mode,
+  % start an unindented line for the QED symbol.
+  \ifvmode\noindent\fi
+  \unskip
+  %
+  % The two \hfill's and the permitted break at \penalty50
+  % ensure that, even if the symbol must move to a new line,
+  % it remains at the right margin.
+  \nobreak\hfill\penalty50
+  \hskip1em\hbox{}\nobreak\hfill
+  \hbox{\footnotesize$\square$}%
+  \par
+  \gobblepars
+}
+
+
+
+\newtheoremstyle{example}{15pt}{20pt}%
+     {}%         Body font
+     {}%         Indent amount (empty = no indent, \parindent = para indent)
+     {\bfseries}% Thm head font
+     {}%        Punctuation after thm head
+     {1pt}%{8pt}%     Space after thm head (\newline = linebreak)
+     {\thmname{#1}\thmnumber{ #2.}~\thmnote{\textit{\textbf{#3}}}%
+     \\[.15cm]\unskip\nobreak}% Thm head spec
+
+
+
+
+
+ 
+
+
+
+\newcounter{rmnum}
+\newenvironment{romannum}{\smallbreak%
+\begin{list}{{\upshape (\roman{rmnum})}}{\usecounter{rmnum}
+\setlength{\leftmargin}{18pt}
+\setlength{\listparindent}{15pt}
+\setlength{\topsep}{0pt}
+\setlength{\parsep}{0pt} 
+%                          \setlength{\parsep}{\smallskipamount}
+\setlength{\rightmargin}{8pt}
+\setlength{\itemindent}{5pt}
+}}{\smallbreak\end{list}}
+
+\newcounter{anum}
+\newenvironment{alphanum}{\smallbreak%
+\begin{list}{{\upshape (\alph{anum})}}{\usecounter{anum}
+\setlength{\leftmargin}{18pt}
+\setlength{\parsep}{-1pt}
+\setlength{\rightmargin}{8pt}
+\setlength{\itemindent}{2pt}
+}}{\smallbreak\end{list}}
+
+
+%        \renewenvironment{thebibliography}[1]
+%          {\section*{\centering\normalfont\small\MakeUppercase{#1}}\small
+%           \begin{list}{}{\setlength{\leftmargin}{\bibindent}
+%                          \setlength{\itemindent}{-\leftmargin}
+%                          \setlength{\itemsep}{0pt}
+%                          \setlength{\parsep}{\smallskipamount}
+%                          \usecounter{enumiv}\renewcommand{\theenumiv}{}}
+%           \sloppy\clubpenalty=4000\widowpenalty=4000\frenchspacing}
+%          {\end{list}}  
+     
+
+   
+
+%\newcounter{exercise}
+
+\newlist{EX}{enumerate}{1}
+\setlist[EX]{font=\bfseries,label=\thechapter.\arabic*,%
+topsep=0pt,%
+partopsep=0pt,%
+listparindent = 0pt,%
+itemsep=3pt,%
+parsep=3pt,%
+labelwidth=0pt,%
+labelsep=8pt,%
+itemindent=25pt,%
+leftmargin=0pt,% 
+rightmargin=0pt,%
+ }
+
+
+\newenvironment{exercises}{
+%\clearpage
+%\vspace{2cm}
+\pagebreak[3]%
+\section{Exercises}   
+\begin{EX}}{\end{EX}}
+ 
+  
+ 
+\def\vecrho{\vec{\rho}}
+ 
+\newcommand{\field}[1]{\mathbb{#1}} 
+
+
+\def\ker{\field{k}} 
+
+\def\reggain{\updelta}
+
+\def\posRe{\field{R}_+}
+\def\Re{\field{R}} 
+
+\def\intgr{\field{Z}}
+\def\nat{\field{Z}_+}
+
+\def\Co{\field{C}}
+
+
+\def\A{\field{A}}     
+  
+  \def\rat{\field{Q}}
+
+
+
+  \def\TT{\field{T}}
+ 
+
+\def\haExpect{\widehat{\sf E}}
+
+ 
+\def\Z{{\sf Z}}
+
+
+
+
+ 
+\def\hasC{\widehat{\sf C}}
+
+\def\B{{\sf B}} 
+
+ 
+
+ 
+% Special symbols
+
+\def\transpose{{\intercal}}
+\def\adj{\dagger}  
+
+% \def\transpose{{\hbox{\rm\tiny T}}}
+
+\def\rank{{\rm rank\,}}
+\def\closure{{\rm closure\,}}
+\def\interior{{\rm interior\,}}
+
+\def\deg{\hbox{\rm deg\thinspace}}
+\def\diag{\hbox{\rm diag\thinspace}}
+
+ 
+\def\Real{\text{\rm Re\,}}
+
+\def\st{\text{\rm s.t.\,}}
+
+\def\sign{{\rm sign}}
+\def\supp{{\rm supp\,}}
+\def\argmin{\mathop{\rm arg\, min}}
+
+
+
+
+\def\zmin{z^{\text{\tiny\sf min}}}
+\def\zgoal{z^{\text{\tiny\sf goal}}}
+\def\Jmax{J^{\text{\tiny\sf max}}}
+\def\JMPC{J^{\text{\tiny\sf MPC}}}
+
+\def\velref{v^{\text{\tiny\sf ref}}}
+
+\def\DcsNRf{\Dcs^{\text{\tiny\sf NRf}}}
+
+\def\regNRFgain{\mathcal{G}}
+
+\def\thetaLSTD{\theta^{\text{\tiny\sf LSTD}}}
+ 
+ 
+%\def\atom{{\mathchoice{\bftheta}{\bftheta}{\theta}{\theta}}}    MANY defs!
+\def\atom{{x^{\tbullet}}}
+
+\def\atomz{{z^{\tbullet}}}
+\def\atomu{{u^{\tbullet}}}
+
+
+\def\aatom{{x^{\bullet\bullet}}}
+
+\def\trace{\hbox{\rm trace\,}}  
+\def\epsy{\varepsilon}
+\def\varble{\,\cdot\,} 
+\def\dint{\mathop{\int\!\!\!\int}} 
+
+%%\def\stationA{\hbox{\small$\mathcal S$}}
+%%\def\stationB{\hbox{\tiny$\mathcal S$}}
+%%\def\station{{\mathchoice{\stationA}{\stationA}{\stationB}{\stationB}}}  
+%
+%%\def\stationA{\hbox{s}}
+%%\def\stationB{\hbox{\small s}}
+%%\def\station{{\mathchoice{\stationA}{\stationA}{\stationB}{\stationB}}}  
+% 
+%
+%%\def\resourceA{\hbox{\small$\mathcal S$}}
+%%\def\resourceB{\hbox{\tiny$\mathcal S$}}
+%%\def\resource{{\mathchoice{\resourceA}{\resourceA}{\resourceB}{\resourceB}}}  
+
+%
+%%\def\resourceA{\hbox{r}}
+%%\def\resourceB{\hbox{\small r}}
+%%\def\resource{{\mathchoice{\resourceA}{\resourceA}{\resourceB}{\resourceB}}}  
+
+
+\def\station{s}
+\def\resource{r}
+
+ \def\clIp{\clI^{\hbox{\tiny$\mathcal P$}}} 
+ 
+ 
+  
+% Tilde symbols
+
+
+\def\wtilde{\widetilde{\normalsize\rule{0cm}{1.3ex}\bfw\rule{0cm}{1.4ex}}}
+\def\tilw{\widetilde{w}}
+
+
+
+
+% Hat symbols
+
+ 
+ 
+\def\zetass{\zeta^{\hbox{\tiny e}}}
+
+\def\hazeta{\widehat\zeta}
+
+
+\def\haH{\widehat{H}}
+
+\def\haJ{\widehat J}  
+\def\haL{\widehat L}  
+\def\haN{\widehat{N}}
+\def\haV{\widehat{V}}
+\def\haW{\widehat{W}}
+\def\haY{\widehat{Y}}
+
+
+%\def\hhaY{\widehat{\widehat{Y}}}
+ 
+\def\hhaY{\hbox to 0pt{$\haY$\hss}\widehat{\phantom{\raise 1.25pt\hbox{Y}}}}
+ 
+\def\haXi{\widehat{\Xi}}
+
+\def\haXiy{{\widehat{\Xi}_{\scriptscriptstyle Y }}}
+
+\def\Xiy{\Xi_{\scriptscriptstyle Y}}
+ 
+
+\def\hab{\widehat b}
+\def\hac{\widehat c}
+\def\haq{\widehat q}
+\def\haw{\widehat w}
+\def\hax{\widehat x}
+\def\haz{\widehat z}
+
+
+\def\haA{\widehat A}
+
+\def\haC{{\widehat C}}
+\def\haG{{\widehat G}}
+\def\haI{{\hat I}}
+\def\haM{{\widehat M}}
+\def\haQ{{\widehat Q}}
+\def\haS{{\widehat S}}
+\def\haU{{\widehat U}}
+\def\haY{\widehat Y} 
+
+\def\haeta{\widehat\eta}
+ 
+
+% 
+
+
+\def\hasU{\widehat{\sf U}}
+\def\hasV{\widehat{\sf V}}
+\def\hasW{\widehat{\sf W}}
+\def\hasY{\widehat{\sf Y}}
+
+
+ 
+% Bold symbols
+
+
+
+\def\bfmf{\bfmath{f}}   
+\def\bfmF{\bfmath{F}}   
+
+
+\def\bfclE{\bfmath{\clE}}
+\def\bfclG{\bfmath{\clG}}
+\def\bfclW{\bfmath{\clW}}
+\def\bfclZ{\bfmath{\clZ}}
+
+%\def\pp{\bfmath{p$}}}
+   
+
+ 
+
+
+\def\bfatom{\bfmath{\theta}}
+\def\bfPhi{\bfmath{\Phi}}
+\def\bfrho{\bfmath{\rho}}
+\def\bfUpsilon{\bfmath{\Upsilon}} 
+
+
+
+ 
+
+  
+  
+  
+  
+  
+  
+   
+      
+
+\newcommand{\inD}{\mbox{ $\Rightarrow$ }}
+
+  
+
+\def\down{{\hbox{\tiny down}}}
+
+\def\tinyD{{\hbox{\tiny D}}}
+
+
+
+
+\def\discountMark{{\hbox{\small$\star$}}}
+ 
+
+\def\OPT{(\ref{e:OE1},\ref{e:OE2})}
+     
+     
+
+\def\generateSparingly{\mathcal{A}}  % no D
+
+ 
+\def\tinyCLT{{\hbox{\rm\tiny CLT}}} 
+\def\sigmaCLT{\sigma_\tinyCLT}
+\def\hasigmaCLT{\widehat{\sigma}_\tinyCLT}
+
+\def\barsigmaCLT{\barsigma_\tinyCLT}
+
+%%  Little rover
+
+
+\def\Top{{\tt T}}
+\def\Roll{{\tt R}}
+\def\Bot{{\tt B}}
+
+
+\def\Dri{{\tt D}}
+\def\DD{ \cancel{\tt D}}
+
+ 
+
+  
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%% FOR SAMPLED CHAINS IN CH{CRITERIA}
+
+\def\Sampsigma{\hat{\sigma}}
+\def\Samptau{\hat{\tau}}
+\def\SampP{\widehat{P}}
+\def\SampX{\widehat{X}}
+\def\SampbfX{\widehat{\bfmX}}
+\def\SampF{\widehat\mathcal{F}}
+
+
+

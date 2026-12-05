@@ -1,0 +1,13 @@
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.toc
+# macOS
+.DS_Store
+__MACOSX/
