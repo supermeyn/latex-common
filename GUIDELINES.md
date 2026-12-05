@@ -70,6 +70,9 @@ they are more specific (for example a journal's format or a paper's terminology)
 - Derivatives with `\partial`, never `D`: $\partial_\theta f$, $\partial_x$.
 - Write a Jacobian applied to a vector with explicit arguments,
   $\partial_\theta f(\theta,z)\,f(\theta,z)$, never "$Df\, f$".
+- Never omit random variables: write $\mathsf{E}[F(\Phi)]$, not $\mathsf{E}[F]$, and
+  $\mathsf{E}_\pi[\partial_\theta f(\theta^*,\Phi)\, f(\theta^*,\Phi)]$, not
+  $\mathsf{E}_\pi[\partial f\, f]$. Do not write "arguments are suppressed".
 - One meaning per symbol in a document. Check new symbols against existing ones
   (including those in the macro file) before introducing them.
 - Use LaTeX commands for symbols; no invisible Unicode characters or pasted
