@@ -156,7 +156,14 @@ plt.rcParams.update({
     # add the paper's own macros used in labels to pgf.preamble
 })
 ```
-
+7. Axis frame. In line plots, histograms and scatter plots, draw only the left
+   and bottom axes and remove the upper and right boundaries
+   (`ax.spines[["top", "right"]].set_visible(False)`). Keep the full frame when
+   the plot region is itself the object shown, as in a contour plot, heat map
+   or map of a parameter plane, where the frame marks the edge of the region.
+   Panels of one figure use the same choice: if one panel needs the frame, all
+   panels keep it.
+   
 ## 7. Numerical experiments
 
 - Rows or curves being compared use independent random seeds.
